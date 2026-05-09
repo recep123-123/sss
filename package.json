@@ -1,0 +1,12 @@
+{
+  "name": "omninomics-trade-kokpiti",
+  "version": "9.1.9",
+  "private": true,
+  "scripts": {
+    "build": "echo Static Vercel deployment ready",
+    "start": "echo Deploy to Vercel or open public/index.html",
+    "test": "node scripts/validate_v919.mjs"
+  },
+  "dependencies": {},
+  "description": "OMNINOMICS v9.1.9 upload-safe persistent category hub lock"
+}

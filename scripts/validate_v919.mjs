@@ -1,0 +1,20 @@
+
+import fs from 'fs';
+import path from 'path';
+const root=process.cwd();
+const read=p=>fs.readFileSync(path.join(root,p),'utf8');
+const assert=(c,m)=>{if(!c){throw new Error(m)}};
+const pkg=JSON.parse(read('package.json'));
+assert(pkg.version==='9.1.9','package version must be 9.1.9');
+const idx=read('public/index.html');
+const sw=read('public/sw.js');
+const b=read('public/omni_app_bundle_v919.js');
+assert(idx.includes('/omni_app_bundle_v919.js?v=919'),'index must reference v919 bundle');
+assert(sw.includes('omninomics-v919-persistent-category-hub-static'),'sw cache must be v919');
+assert(b.includes('v9.1.9 Persistent Category Hub Lock'),'v919 persistent lock missing');
+assert(b.includes('MutationObserver'),'MutationObserver persistent remount missing');
+assert(b.includes('__omniV919Interval'),'interval remount missing');
+assert(b.includes('v919CoinHub'),'coin hub v919 missing');
+const apiFiles=fs.readdirSync(path.join(root,'api')).filter(f=>f.endsWith('.js'));
+assert(apiFiles.length<=12,'API function count must stay <=12, got '+apiFiles.length);
+console.log(`v9.1.9 validation OK · API functions: ${apiFiles.length} · persistent hub lock active`);

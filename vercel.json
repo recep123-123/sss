@@ -1,0 +1,96 @@
+{
+  "version": 2,
+  "rewrites": [
+    {
+      "source": "/api/funding-history",
+      "destination": "/api/funding-history.js"
+    },
+    {
+      "source": "/api/feargreed",
+      "destination": "/api/feargreed.js"
+    },
+    {
+      "source": "/api/futures",
+      "destination": "/api/futures.js"
+    },
+    {
+      "source": "/api/market",
+      "destination": "/api/market.js"
+    },
+    {
+      "source": "/api/liquidity",
+      "destination": "/api/liquidity.js"
+    },
+    {
+      "source": "/api/attention",
+      "destination": "/api/attention.js"
+    },
+    {
+      "source": "/api/intel",
+      "destination": "/api/intel.js"
+    },
+    {
+      "source": "/api/news-pulse",
+      "destination": "/api/news-pulse.js"
+    },
+    {
+      "source": "/api/news",
+      "destination": "/api/news-pulse.js"
+    },
+    {
+      "source": "/api/cmc",
+      "destination": "/api/cmc.js"
+    },
+    {
+      "source": "/api/cvd",
+      "destination": "/api/cvd.js"
+    },
+    {
+      "source": "/api/defillama",
+      "destination": "/api/defillama.js"
+    },
+    {
+      "source": "/api/hyperliquid",
+      "destination": "/api/hyperliquid.js"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        }
+      ]
+    },
+    {
+      "source": "/((?!api/).*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        }
+      ]
+    }
+  ],
+  "buildCommand": "echo Static Vercel deployment ready",
+  "installCommand": "echo No install required",
+  "outputDirectory": "public"
+}

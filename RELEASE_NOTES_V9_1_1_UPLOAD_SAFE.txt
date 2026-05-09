@@ -1,0 +1,15 @@
+OMNINOMICS v9.1.1 Upload-Safe Final Stable — Release Notes
+
+Finalleşen ana paketler:
+- v7.3.x: News Pulse, Coin Context, Engine Integrity.
+- v8.0-v8.8: Engine Pipeline, Modularization Sweep, Clean Shell, Page Extraction, Legacy Cleanup, Test Coverage, Shell Hardening, Legacy Decomposition, Clean Modules.
+- v8.9: Full Regression + Backtest Validation.
+- v9.0: Release Candidate.
+- v9.1: Final Stable packaging, final gate, archive cleanup, v910 asset/cache lock.
+
+Final doğrulama hedefleri:
+- API function count: 12
+- Inline script count: 1
+- Active asset query: ?v=910
+- Service Worker cache: omninomics-v910-final-static
+- Package version: 9.1.1
